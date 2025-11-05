@@ -1,254 +1,254 @@
-# 📬 Sistema de Mensajería Instantánea Distribuido
+# 📬 Distributed Instant Messaging System
 
 [![Java](https://img.shields.io/badge/Java-17+-orange.svg)](https://www.oracle.com/java/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Sistema de mensajería instantánea distribuido con arquitectura cliente-servidor, que implementa **redundancia pasiva**, **persistencia de datos**, **cifrado de mensajes** y **monitoreo activo** para garantizar alta disponibilidad.
+Distributed instant messaging system with client-server architecture, implementing **passive redundancy**, **data persistence**, **message encryption**, and **active monitoring** to ensure high availability.
 
 ---
 
-## 📑 Tabla de Contenidos
+## 📑 Table of Contents
 
-- [Características Principales](#-características-principales)
-- [Arquitectura del Sistema](#️-arquitectura-del-sistema)
-- [Patrones de Diseño Implementados](#-patrones-de-diseño-implementados)
-- [Tecnologías y Algoritmos](#️-tecnologías-y-algoritmos)
-- [Requisitos del Sistema](#-requisitos-del-sistema)
-- [Instalación](#-instalación)
-- [Configuración](#️-configuración)
-- [Uso](#-uso)
-- [Estructura del Proyecto](#-estructura-del-proyecto)
-- [Diagramas](#-diagramas)
-- [Contribuciones](#-contribuciones)
+- [Key Features](#-key-features)
+- [System Architecture](#️-system-architecture)
+- [Implemented Design Patterns](#-implemented-design-patterns)
+- [Technologies and Algorithms](#️-technologies-and-algorithms)
+- [System Requirements](#-system-requirements)
+- [Installation](#-installation)
+- [Configuration](#️-configuration)
+- [Usage](#-usage)
+- [Project Structure](#-project-structure)
+- [Diagrams](#-diagrams)
+- [Contributing](#-contributing)
 
 ---
 
-## 🚀 Características Principales
+## 🚀 Key Features
 
-### 💬 Mensajería
-- **Chat en tiempo real** entre múltiples usuarios
-- **Gestión de contactos** con nombres personalizados
-- **Historial de conversaciones** persistente
-- **Notificaciones visuales y sonoras** de mensajes nuevos
-- **Interfaz gráfica moderna** con diseño oscuro
+### 💬 Messaging
+- **Real-time chat** between multiple users
+- **Contact management** with custom names
+- **Persistent conversation history**
+- **Visual and sound notifications** for new messages
+- **Modern GUI** with dark theme design
 
-### 🔒 Seguridad
-- **Cifrado de mensajes** con algoritmos:
+### 🔒 Security
+- **Message encryption** with algorithms:
   - AES (Advanced Encryption Standard)
   - DES (Data Encryption Standard)
   - Triple DES (3DES)
-- Selección de algoritmo y clave personalizada por usuario
+- User-selectable encryption algorithm and custom key
 
-### 🔄 Alta Disponibilidad
-- **Redundancia pasiva** con servidores primario y secundarios
-- **Monitor activo** que supervisa el estado de los servidores
-- **Failover automático** en caso de caída del servidor primario
-- **Sincronización de estado** entre servidor primario y monitor
-- **Replicación inmediata** de cambios de estado
-- **Ping periódico** cada 2 segundos para detección de fallos
+### 🔄 High Availability
+- **Passive redundancy** with primary and secondary servers
+- **Active monitor** supervising server status
+- **Automatic failover** in case of primary server failure
+- **State synchronization** between primary server and monitor
+- **Immediate replication** of state changes
+- **Periodic ping** every 2 seconds for failure detection
 
-### 💾 Persistencia
-- **Múltiples formatos** de almacenamiento:
+### 💾 Persistence
+- **Multiple storage formats**:
   - XML
   - JSON
-  - TXT (texto plano)
-- **Factory Pattern** para gestión de DAOs
-- **Guardado automático** de mensajes y contactos
+  - TXT (plain text)
+- **Factory Pattern** for DAO management
+- **Automatic saving** of messages and contacts
 
-### 🔌 Escalabilidad
-- **Alta dinámica de servidores** en tiempo de ejecución
-- **Asignación automática** de roles (primario/secundario)
-- **Liberación automática** de recursos de servidores caídos
+### 🔌 Scalability
+- **Dynamic server registration** at runtime
+- **Automatic role assignment** (primary/secondary)
+- **Automatic resource cleanup** for failed servers
 
 ---
 
-## 🏗️ Arquitectura del Sistema
+## 🏗️ System Architecture
 
-### Componentes Principales
+### Main Components
 ```
 ┌─────────────┐         ┌─────────────┐         ┌─────────────┐
-│   Cliente   │◄───────►│  Servidor   │◄───────►│   Monitor   │
-│   (Swing)   │         │  Primario   │         │  (Control)  │
+│   Client    │◄───────►│   Primary   │◄───────►│   Monitor   │
+│   (Swing)   │         │   Server    │         │  (Control)  │
 └─────────────┘         └─────────────┘         └─────────────┘
                               ▲ │                       │
-                              │ │ Replicación           │ Ping
-                              │ │ Estado                │ (2s)
+                              │ │ State                 │ Ping
+                              │ │ Replication           │ (2s)
                               │ ▼                       ▼
                         ┌─────────────┐         ┌─────────────┐
-                        │  Servidor   │◄────────│  Servidor   │
-                        │ Secundario  │         │ Secundario  │
+                        │  Secondary  │◄────────│  Secondary  │
+                        │   Server    │         │   Server    │
                         └─────────────┘         └─────────────┘
 ```
 
-### Flujo de Operaciones
+### Operation Flow
 
-#### 1. **Envío de Mensajes**
+#### 1. **Message Sending**
 ```
-Cliente A → Cifrado → Servidor Primario → Replicación Monitor → Enrutamiento → Cliente B
-```
-
-#### 2. **Detección de Fallos**
-```
-Monitor → Ping (cada 2s) → Servidor Primario ❌
-       → Selección nuevo primario
-       → Sincronización de estado
-       → Reasignación de roles
+Client A → Encryption → Primary Server → Monitor Replication → Routing → Client B
 ```
 
-#### 3. **Alta de Servidor Dinámico**
+#### 2. **Failure Detection**
 ```
-Nuevo Servidor → Solicitud al Monitor (puerto 10003)
-              → Asignación nombre y puerto
-              → Rol SECUNDARIO
-              → Registro exitoso
+Monitor → Ping (every 2s) → Primary Server ❌
+       → Select new primary
+       → State synchronization
+       → Role reassignment
+```
+
+#### 3. **Dynamic Server Registration**
+```
+New Server → Request to Monitor (port 10003)
+          → Name and port assignment
+          → SECONDARY role
+          → Successful registration
 ```
 
 ---
 
-## 🎨 Patrones de Diseño Implementados
+## 🎨 Implemented Design Patterns
 
-### 1. **Strategy Pattern** (Cifrado)
+### 1. **Strategy Pattern** (Encryption)
 ```java
 CifradoStrategy
     ├── AesStrategy
     ├── DesStrategy
     └── TripleDesStrategy
 ```
-Permite cambiar dinámicamente el algoritmo de cifrado sin modificar el código cliente.
+Allows dynamically changing the encryption algorithm without modifying client code.
 
-### 2. **Abstract Factory Pattern** (Persistencia)
+### 2. **Abstract Factory Pattern** (Persistence)
 ```java
 MensajeDAOFactory
     ├── XMLFactory → XMLMensajeDAO
     ├── JSONFactory → JSONMensajeDAO
     └── TXTFactory → TXTMensajeDAO
 ```
-Facilita la creación de familias de objetos relacionados (DAOs) sin especificar clases concretas.
+Facilitates the creation of families of related objects (DAOs) without specifying concrete classes.
 
-### 3. **Observer Pattern** (Notificaciones)
+### 3. **Observer Pattern** (Notifications)
 ```java
 Observable (InterfazMensajeria)
     └── Observer (Controlador)
 ```
-Notifica automáticamente cambios de estado (nuevos contactos) a los observadores registrados.
+Automatically notifies state changes (new contacts) to registered observers.
 
-### 4. **MVC Pattern** (Arquitectura general)
+### 4. **MVC Pattern** (General Architecture)
 - **Model**: Usuario, Mensaje, Contacto, Chat
 - **View**: InterfazMensajeria, MonitorGUI
 - **Controller**: Controlador
 
 ---
 
-## 🛠️ Tecnologías y Algoritmos
+## 🛠️ Technologies and Algorithms
 
-### Cifrado
-| Algoritmo | Tamaño de Clave | Seguridad |
-|-----------|----------------|-----------|
-| **AES** | 128/192/256 bits | Alta ⭐⭐⭐ |
-| **DES** | 56 bits | Baja ⭐ (obsoleto) |
-| **3DES** | 168 bits | Media ⭐⭐ |
+### Encryption
+| Algorithm | Key Size | Security |
+|-----------|----------|----------|
+| **AES** | 128/192/256 bits | High ⭐⭐⭐ |
+| **DES** | 56 bits | Low ⭐ (obsolete) |
+| **3DES** | 168 bits | Medium ⭐⭐ |
 
-### Comunicación
-- **Sockets TCP/IP** para comunicación cliente-servidor
-- **Serialización de objetos** Java para transferencia de datos
-- **Multithreading** para manejo concurrente de conexiones
+### Communication
+- **TCP/IP Sockets** for client-server communication
+- **Java object serialization** for data transfer
+- **Multithreading** for concurrent connection handling
 
-### Puertos del Sistema
-| Servicio | Puerto | Descripción |
-|----------|--------|-------------|
-| Mensajes | 10000 | Envío/recepción de mensajes |
-| Registros | 10001 | Registro y login de usuarios |
-| Directorio | 10002 | Consulta de usuarios conectados |
-| Altas Dinámicas | 10003 | Alta de nuevos servidores |
-| Control S0 | 10004 | Control servidor 0 |
-| Control S1 | 10005 | Control servidor 1 |
-| Control S2-S9 | 10006-10013 | Control servidores 2-9 |
-| Replicación | 10010 | Replicación estado al monitor |
+### System Ports
+| Service | Port | Description |
+|---------|------|-------------|
+| Messages | 10000 | Message sending/receiving |
+| Registration | 10001 | User registration and login |
+| Directory | 10002 | Query connected users |
+| Dynamic Registration | 10003 | New server registration |
+| Control S0 | 10004 | Server 0 control |
+| Control S1 | 10005 | Server 1 control |
+| Control S2-S9 | 10006-10013 | Servers 2-9 control |
+| Replication | 10010 | State replication to monitor |
 
 ---
 
-## 📋 Requisitos del Sistema
+## 📋 System Requirements
 
 ### Software
-- **Java JDK 17+** (recomendado 21)
+- **Java JDK 17+** (recommended 21)
 - **IDE** (Eclipse, IntelliJ IDEA, NetBeans)
-- **Maven** (opcional, si se usa gestión de dependencias)
+- **Maven** (optional, if using dependency management)
 
-### Hardware Mínimo
+### Minimum Hardware
 - **CPU**: Dual-core 2.0 GHz
 - **RAM**: 2 GB
-- **Disco**: 100 MB libres
+- **Disk**: 100 MB free space
 
 ---
 
-## 📥 Instalación
+## 📥 Installation
 
-### 1. Clonar el repositorio
+### 1. Clone the repository
 ```bash
-git clone https://github.com/tu-usuario/sistema-mensajeria.git
-cd sistema-mensajeria
+git clone https://github.com/your-username/messaging-system.git
+cd messaging-system
 ```
 
-### 2. Compilar el proyecto
+### 2. Compile the project
 ```bash
-# Con Maven
+# With Maven
 mvn clean compile
 
-# O manualmente con javac
+# Or manually with javac
 javac -d bin src/**/*.java
 ```
 
-### 3. Configurar recursos
-Asegúrate de tener el archivo `sonido.wav` en la carpeta `resources/` para las notificaciones.
+### 3. Configure resources
+Make sure you have the `sonido.wav` file in the `resources/` folder for notifications.
 
 ---
 
-## ⚙️ Configuración
+## ⚙️ Configuration
 
-### Configuración del Monitor
+### Monitor Configuration
 ```java
-// En la clase Main o script de inicio
-List<Integer> puertosControl = Arrays.asList(10004, 10005, 10006);
-Monitor monitor = new Monitor(puertosControl);
+// In Main class or startup script
+List<Integer> controlPorts = Arrays.asList(10004, 10005, 10006);
+Monitor monitor = new Monitor(controlPorts);
 ```
 
-### Configuración de Servidores
+### Server Configuration
 ```java
-// Servidor inicial (se asignará como primario)
+// Initial server (will be assigned as primary)
 Servidor servidor1 = new Servidor("S0", 10004);
 
-// Servidores secundarios
+// Secondary servers
 Servidor servidor2 = new Servidor("S1", 10005);
 Servidor servidor3 = new Servidor("S2", 10006);
 ```
 
-### Configuración de Cliente
+### Client Configuration
 ```java
-// Parámetros de usuario
-String nickname = "usuario1";
-String algoritmo = "AES"; // "AES", "DES", o "Triple DES"
-String clave = "miClaveSecreta123";
-int tipoAlmacenamiento = 2; // 1=XML, 2=JSON, 3=TXT
+// User parameters
+String nickname = "user1";
+String algorithm = "AES"; // "AES", "DES", or "Triple DES"
+String key = "mySecretKey123";
+int storageType = 2; // 1=XML, 2=JSON, 3=TXT
 
-Usuario usuario = new Usuario(nickname, ip, puerto, tipoAlmacenamiento);
-InterfazMensajeria interfaz = new InterfazMensajeria(usuario, algoritmo, clave);
+Usuario usuario = new Usuario(nickname, ip, port, storageType);
+InterfazMensajeria interfaz = new InterfazMensajeria(usuario, algorithm, key);
 ```
 
 ---
 
-## 🎮 Uso
+## 🎮 Usage
 
-### Iniciar el Sistema
+### Starting the System
 
-#### 1. **Iniciar el Monitor**
+#### 1. **Start the Monitor**
 ```java
 public static void main(String[] args) {
-    List<Integer> puertos = Arrays.asList(10004, 10005, 10006);
-    Monitor monitor = new Monitor(puertos);
+    List<Integer> ports = Arrays.asList(10004, 10005, 10006);
+    Monitor monitor = new Monitor(ports);
 }
 ```
 
-#### 2. **Iniciar Servidores**
+#### 2. **Start Servers**
 ```java
 // Terminal 1
 Servidor s1 = new Servidor("S0", 10004);
@@ -260,166 +260,166 @@ Servidor s2 = new Servidor("S1", 10005);
 Servidor s3 = new Servidor("S2", 10006);
 ```
 
-El monitor asignará automáticamente a **S0** como primario y el resto como secundarios.
+The monitor will automatically assign **S0** as primary and the rest as secondary.
 
-#### 3. **Iniciar Clientes**
+#### 3. **Start Clients**
 ```java
 Usuario usuario = new Usuario("Alice", "localhost", 5001, 2);
-InterfazMensajeria interfaz = new InterfazMensajeria(usuario, "AES", "clave123");
+InterfazMensajeria interfaz = new InterfazMensajeria(usuario, "AES", "key123");
 ```
 
-### Funcionalidades del Cliente
+### Client Functionalities
 
-#### **Agregar Contactos**
-1. Clic en "Agregar Contacto"
-2. Seleccionar usuario del directorio
-3. Asignar nombre personalizado
-4. ¡Listo para chatear!
+#### **Adding Contacts**
+1. Click on "Agregar Contacto" (Add Contact)
+2. Select user from directory
+3. Assign custom name
+4. Ready to chat!
 
-#### **Enviar Mensajes**
-1. Seleccionar contacto de la lista
-2. Escribir mensaje en el área de texto
-3. Presionar Enter o "Enviar"
-4. El mensaje se cifra automáticamente antes de enviarse
+#### **Sending Messages**
+1. Select contact from list
+2. Type message in text area
+3. Press Enter or "Enviar" (Send)
+4. Message is automatically encrypted before sending
 
-#### **Notificaciones**
-- Los contactos con mensajes nuevos aparecen marcados como **(nuevo)**
-- Se reproduce un sonido al recibir mensajes
-- Los mensajes no leídos se conservan marcados hasta abrir el chat
+#### **Notifications**
+- Contacts with new messages appear marked as **(nuevo)** (new)
+- Sound plays when receiving messages
+- Unread messages remain marked until opening the chat
 
-### Gestión de Servidores
+### Server Management
 
-#### **Alta Dinámica de Servidor**
+#### **Dynamic Server Registration**
 ```java
-// El nuevo servidor solicita nombre y puerto al monitor
+// New server requests name and port from monitor
 Socket s = new Socket("localhost", 10003);
 ObjectOutputStream out = new ObjectOutputStream(s.getOutputStream());
 ObjectInputStream in = new ObjectInputStream(s.getInputStream());
 
 out.writeObject("CONSULTA_LIBRES");
-List<String> nombresLibres = (List<String>) in.readObject();
-List<Integer> puertosLibres = (List<Integer>) in.readObject();
+List<String> availableNames = (List<String>) in.readObject();
+List<Integer> availablePorts = (List<Integer>) in.readObject();
 
-// Solicitar alta con nombre y puerto disponibles
+// Request registration with available name and port
 out.writeObject("ALTA_SERVIDOR");
-out.writeObject(nombresLibres.get(0)); // ej: "S3"
-out.writeObject(puertosLibres.get(0));  // ej: 10007
+out.writeObject(availableNames.get(0)); // e.g., "S3"
+out.writeObject(availablePorts.get(0));  // e.g., 10007
 ```
 
-#### **Simulación de Fallo**
-Simplemente cierra la ventana del servidor primario. El monitor detectará la caída en 2 segundos y promoverá automáticamente un secundario.
+#### **Failure Simulation**
+Simply close the primary server window. The monitor will detect the failure in 2 seconds and automatically promote a secondary server.
 
 ---
 
-## 📁 Estructura del Proyecto
+## 📁 Project Structure
 ```
-sistema-mensajeria/
+messaging-system/
 ├── src/
 │   ├── servidor/
-│   │   ├── Monitor.java           # Supervisión y failover
-│   │   └── Servidor.java          # Lógica servidor primario/secundario
+│   │   ├── Monitor.java           # Supervision and failover
+│   │   └── Servidor.java          # Primary/secondary server logic
 │   ├── mensajeria/
-│   │   ├── Mensaje.java           # Modelo de mensaje
-│   │   ├── Usuario.java           # Modelo de usuario
-│   │   ├── Contacto.java          # Modelo de contacto
-│   │   └── Chat.java              # Modelo de chat
+│   │   ├── Mensaje.java           # Message model
+│   │   ├── Usuario.java           # User model
+│   │   ├── Contacto.java          # Contact model
+│   │   └── Chat.java              # Chat model
 │   ├── vistas/
-│   │   ├── InterfazMensajeria.java # GUI principal cliente
-│   │   └── InterfazVista.java     # Interfaz para vistas
+│   │   ├── InterfazMensajeria.java # Main client GUI
+│   │   └── InterfazVista.java     # View interface
 │   ├── controlador/
-│   │   └── Controlador.java       # Lógica de control MVC
+│   │   └── Controlador.java       # MVC control logic
 │   ├── cifrado/
-│   │   ├── CifradoStrategy.java   # Interfaz Strategy
-│   │   ├── AesStrategy.java       # Implementación AES
-│   │   ├── DesStrategy.java       # Implementación DES
-│   │   └── TripleDesStrategy.java # Implementación 3DES
+│   │   ├── CifradoStrategy.java   # Strategy interface
+│   │   ├── AesStrategy.java       # AES implementation
+│   │   ├── DesStrategy.java       # DES implementation
+│   │   └── TripleDesStrategy.java # 3DES implementation
 │   ├── persistencia/
-│   │   ├── MensajeDAO.java        # Interfaz DAO
+│   │   ├── MensajeDAO.java        # DAO interface
 │   │   ├── MensajeDAOFactory.java # Abstract Factory
-│   │   ├── XMLMensajeDAO.java     # Persistencia XML
-│   │   ├── JSONMensajeDAO.java    # Persistencia JSON
-│   │   └── TXTMensajeDAO.java     # Persistencia TXT
-│   └── Observer.java              # Patrón Observer
+│   │   ├── XMLMensajeDAO.java     # XML persistence
+│   │   ├── JSONMensajeDAO.java    # JSON persistence
+│   │   └── TXTMensajeDAO.java     # TXT persistence
+│   └── Observer.java              # Observer pattern
 ├── resources/
-│   └── sonido.wav                 # Sonido notificación
-├── data/                          # Archivos de persistencia
+│   └── sonido.wav                 # Notification sound
+├── data/                          # Persistence files
 │   ├── usuario1.json
 │   ├── usuario2.xml
 │   └── ...
 ├── README.md
-└── pom.xml (opcional)
+└── pom.xml (optional)
 ```
 
 ---
 
-## 📊 Diagramas
+## 📊 Diagrams
 
-### Diagrama de Secuencia: Envío de Mensaje
+### Sequence Diagram: Message Sending
 ```
-Cliente A  →  Cifrado  →  Servidor Primario  →  Monitor (réplica)  →  Cliente B
-    |            |              |                      |                  |
-    |--cifrar--->|              |                      |                  |
-    |            |--enviar----->|                      |                  |
-    |            |              |---replica estado---->|                  |
-    |            |              |--enrutar-------------|----------------->|
-    |            |              |                      |                  |--descifrar
-    |            |              |                      |                  |--mostrar
-```
-
-### Diagrama de Secuencia: Failover
-```
-Monitor  →  Servidor Primario  →  Servidor Secundario
-   |              |                       |
-   |---ping------>|                       |
-   |              X (caído)               |
-   |                                      |
-   |---buscar nuevo primario------------->|
-   |---sincronizar estado---------------->|
-   |---asignar rol PRIMARIO--------------->|
-   |                                      |
-   |<--OK----------------------------------|
+Client A  →  Encryption  →  Primary Server  →  Monitor (replica)  →  Client B
+    |            |                |                    |                  |
+    |--encrypt--->|                |                    |                  |
+    |            |--send---------->|                    |                  |
+    |            |                |---replica state---->|                  |
+    |            |                |--route-------------|----------------->|
+    |            |                |                    |                  |--decrypt
+    |            |                |                    |                  |--display
 ```
 
----
-
-## 🤝 Contribuciones
-
-Las contribuciones son bienvenidas. Para contribuir:
-
-1. Fork el proyecto
-2. Crea una rama para tu feature (`git checkout -b feature/NuevaCaracteristica`)
-3. Commit tus cambios (`git commit -m 'Añade nueva característica'`)
-4. Push a la rama (`git push origin feature/NuevaCaracteristica`)
-5. Abre un Pull Request
-
----
-
-## 📝 Licencia
-
-Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
+### Sequence Diagram: Failover
+```
+Monitor  →  Primary Server  →  Secondary Server
+   |              |                     |
+   |---ping------>|                     |
+   |              X (down)              |
+   |                                    |
+   |---search new primary-------------->|
+   |---synchronize state--------------->|
+   |---assign PRIMARY role------------->|
+   |                                    |
+   |<--OK-------------------------------|
+```
 
 ---
 
-## 👥 Autores
+## 🤝 Contributing
 
-- **Tu Nombre** - *Desarrollo inicial* - [tu-usuario](https://github.com/tu-usuario)
+Contributions are welcome. To contribute:
 
----
-
-## 🙏 Agradecimientos
-
-- Inspirado en sistemas de mensajería distribuidos como WhatsApp y Telegram
-- Documentación de Java Cryptography Architecture (JCA)
-- Patrones de diseño de Gang of Four
+1. Fork the project
+2. Create a branch for your feature (`git checkout -b feature/NewFeature`)
+3. Commit your changes (`git commit -m 'Add new feature'`)
+4. Push to the branch (`git push origin feature/NewFeature`)
+5. Open a Pull Request
 
 ---
 
-## 📞 Contacto
+## 📝 License
 
-Para preguntas o sugerencias, contacta a: tu-email@ejemplo.com
+This project is licensed under the MIT License. See the `LICENSE` file for more details.
+
+---
+
+## 👥 Authors
+
+- **Your Name** - *Initial development* - [your-username](https://github.com/your-username)
+
+---
+
+## 🙏 Acknowledgments
+
+- Inspired by distributed messaging systems like WhatsApp and Telegram
+- Java Cryptography Architecture (JCA) documentation
+- Gang of Four design patterns
+
+---
+
+## 📞 Contact
+
+For questions or suggestions, contact: your-email@example.com
 
 ---
 
 <p align="center">
-  Hecho con ❤️ para la comunidad de desarrollo
+  Made with ❤️ for the development community
 </p>
