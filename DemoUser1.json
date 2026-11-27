@@ -1,0 +1,42 @@
+{
+  "DemoUser2": [
+    {
+      "remitente": "DemoUser2",
+      "puertoRemitente": 12346,
+      "ipdestinatario": "127.0.0.1",
+      "puertoDestinatario": 12345,
+      "nicknameDestinatario": "DemoUser1",
+      "contenido": "Hello from the demo client.",
+      "timestamp": 1735689600000
+    },
+    {
+      "remitente": "DemoUser1",
+      "puertoRemitente": 12345,
+      "ipdestinatario": "127.0.0.1",
+      "puertoDestinatario": 12346,
+      "nicknameDestinatario": "DemoUser2",
+      "contenido": "Demo message received.",
+      "timestamp": 1735689601000
+    }
+  ],
+  "DemoUser3": [
+    {
+      "remitente": "DemoUser3",
+      "puertoRemitente": 12347,
+      "ipdestinatario": "127.0.0.1",
+      "puertoDestinatario": 12345,
+      "nicknameDestinatario": "DemoUser1",
+      "contenido": "Testing message persistence.",
+      "timestamp": 1735689602000
+    },
+    {
+      "remitente": "DemoUser1",
+      "puertoRemitente": 12345,
+      "ipdestinatario": "127.0.0.1",
+      "puertoDestinatario": 12347,
+      "nicknameDestinatario": "DemoUser3",
+      "contenido": "The sample conversation is ready.",
+      "timestamp": 1735689603000
+    }
+  ]
+}

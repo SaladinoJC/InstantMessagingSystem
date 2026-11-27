@@ -1,0 +1,6 @@
+<mensajes>
+  <chat id="DemoUser1">
+    <mensaje remitente="DemoUser2" puertoRemitente="12346" ipdestinatario="127.0.0.1" puertoDestinatario="12345" nicknameDestinatario="DemoUser1" contenido="Hello from the demo client." timestamp="1735689600000" />
+    <mensaje remitente="DemoUser1" puertoRemitente="12345" ipdestinatario="127.0.0.1" puertoDestinatario="12346" nicknameDestinatario="DemoUser2" contenido="Demo message received." timestamp="1735689601000" />
+  </chat>
+</mensajes>

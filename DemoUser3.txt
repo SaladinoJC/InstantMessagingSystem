@@ -1,0 +1,2 @@
+DemoUser1|DemoUser3|12347|127.0.0.1|12345|DemoUser1|Testing message persistence.|1735689602000
+DemoUser1|DemoUser1|12345|127.0.0.1|12347|DemoUser3|The sample conversation is ready.|1735689603000

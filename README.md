@@ -412,3 +412,13 @@ See the repository commit history for contributors and individual changes.
 For questions or suggestions, contact: https://www.linkedin.com/in/saladinojc/
 
 ---
+
+## Persistence examples
+
+The repository includes synthetic sample conversations and contacts in the three supported formats:
+
+- `DemoUser1.json` and `DemoUser1_contactos.json`
+- `DemoUser2.xml` and `DemoUser2_contactos.xml`
+- `DemoUser3.txt` and `DemoUser3_contactos.txt`
+
+Names, messages, and timestamps are fictional. All sample network addresses use `127.0.0.1`. These files demonstrate the persistence formats; they do not configure or start client/server processes.

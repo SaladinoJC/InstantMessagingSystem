@@ -1,0 +1,3 @@
+<contactos>
+  <contacto nombre="DemoUser1" nickname="DemoUser1" direccionIP="127.0.0.1" puerto="12345" />
+</contactos>
