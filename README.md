@@ -1,9 +1,8 @@
 # 📬 Distributed Instant Messaging System
 
 [![Java](https://img.shields.io/badge/Java-17+-orange.svg)](https://www.oracle.com/java/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Distributed instant messaging system with client-server architecture, implementing **passive redundancy**, **data persistence**, **message encryption**, and **active monitoring** to ensure high availability.
+Academic Java project: a distributed instant messaging system with client-server architecture, implementing **passive redundancy**, **data persistence**, **message encryption**, and **active monitoring** to ensure high availability.
 
 ---
 
@@ -185,7 +184,7 @@ Automatically notifies state changes (new contacts) to registered observers.
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/messaging-system.git
+git clone https://github.com/SaladinoJC/messaging-system.git
 cd messaging-system
 ```
 
@@ -394,15 +393,9 @@ Contributions are welcome. To contribute:
 
 ---
 
-## 📝 License
-
-This project is licensed under the MIT License. See the `LICENSE` file for more details.
-
----
-
 ## 👥 Authors
 
-- **Your Name** - *Initial development* - [your-username](https://github.com/your-username)
+See the repository commit history for contributors and individual changes.
 
 ---
 
@@ -416,10 +409,6 @@ This project is licensed under the MIT License. See the `LICENSE` file for more 
 
 ## 📞 Contact
 
-For questions or suggestions, contact: your-email@example.com
+For questions or suggestions, contact: https://www.linkedin.com/in/saladinojc/
 
 ---
-
-<p align="center">
-  Made with ❤️ for the development community
-</p>
